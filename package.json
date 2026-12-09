@@ -1,0 +1,16 @@
+{
+  "name": "scoresetu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ScoreSetu — Explainable Credit Scoring for Thin-File Users",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test:backend": "cd backend && .venv\\Scripts\\python.exe -m pytest",
+    "build:frontend": "npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
